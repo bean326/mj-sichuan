@@ -1,0 +1,6 @@
+:root { color-scheme: light dark; font: 1rem/1.55 system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 34rem; margin: auto; padding: 1.25rem; }
+.brand { font-weight: 700; }
+button { padding: .65rem 1rem; font: inherit; }
+video { width: 100%; max-height: 45vh; object-fit: contain; background: #161616; }

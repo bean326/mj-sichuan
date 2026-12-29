@@ -1,0 +1,20 @@
+[Unit]
+Description=Mahjong trial scoring desk
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=mjjf-trial
+StateDirectoryMode=0700
+WorkingDirectory=/opt/mjjf-trial
+Environment=MJJF_DB=/var/lib/mjjf-trial/scores.sqlite3
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/mjjf-trial/.venv/bin/python app.py --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

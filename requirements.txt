@@ -1,0 +1,2 @@
+-r mjjf/requirements.txt
+-r mjjf-admin/requirements.txt

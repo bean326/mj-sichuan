@@ -1,0 +1,4 @@
+services:
+  admin:
+    ports:
+      - "127.0.0.1:${MJJF_PROXY_PORT:?set MJJF_PROXY_PORT}:8010"

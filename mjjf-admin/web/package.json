@@ -1,0 +1,14 @@
+{
+  "name": "mjjf-admin-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vue-tsc --noEmit && vite build" },
+  "dependencies": { "qrcode": "1.5.4", "vue": "3.5.47" },
+  "devDependencies": {
+    "@types/qrcode": "1.5.6",
+    "@vitejs/plugin-vue": "6.1.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vue-tsc": "3.4.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+	admin off
+	persist_config off
+	{$TRIAL_OPTIONS}
+}
+
+{$TRIAL_DOMAIN} {
+	{$TRIAL_TLS}
+	header Referrer-Policy no-referrer
+	header Cache-Control no-store
+	handle /invite/{$TRIAL_INVITE} {
+		header Set-Cookie "__Host-mjjf_trial={$TRIAL_INVITE}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=604800"
+		redir * / 303
+	}
+	@invited header_regexp Cookie "(^|;[ ]*)__Host-mjjf_trial={$TRIAL_INVITE}(;|$)"
+	handle @invited {
+		reverse_proxy {$TRIAL_UPSTREAM:127.0.0.1:8000}
+	}
+	handle {
+		respond "请使用组织者发来的完整测试邀请链接。" 403
+	}
+}

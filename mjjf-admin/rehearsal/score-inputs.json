@@ -1,0 +1,32 @@
+{
+  "sichuan_singles_v1": [
+    [
+      {"handNumbers": [1, 3], "hands": [[12, -4, -8, 0], [-2, 6, 0, -4]], "cumulative": [[12, -4, -8, 0], [10, 2, -8, -4]], "paperTotals": [10, 2, -8, -4], "penalties": [[null, null, null, null], [null, null, null, null], [null, null, null, null]]},
+      {"handNumbers": [1, 3], "hands": [[-6, 0, 9, -3], [4, -5, -2, 3]], "cumulative": [[-6, 0, 9, -3], [-2, -5, 7, 0]], "paperTotals": [-2, -5, 7, 0], "penalties": [[null, null, null, null], [null, null, null, null], [null, null, null, null]]}
+    ],
+    [
+      {"handNumbers": [1], "hands": [[4, 4, -3, -5]], "cumulative": [[4, 4, -3, -5]], "paperTotals": [4, 4, -3, -5], "penalties": [[1.5, null, null, null], [null, null, null, null], [null, null, null, null]]},
+      {"handNumbers": [1], "hands": [[0, 0, 3, -3]], "cumulative": [[0, 0, 3, -3]], "paperTotals": [0, 0, 3, -3], "penalties": [[null, null, null, null], [null, null, null, null], [null, null, null, null]]}
+    ]
+  ],
+  "sichuan_doubles_2v2_v1": [
+    [
+      {"team_hands": [[5, -5], [-5, 5]], "score_penalties": [0, 0], "point_penalties": [0, 0.25]},
+      {"team_hands": [[6, -6]], "score_penalties": [1.5, 0], "point_penalties": [0, 0]}
+    ],
+    [
+      {"team_hands": [[8, -8]], "score_penalties": [0, 0], "point_penalties": [0, 0]},
+      {"team_hands": [[0, 0]], "score_penalties": [0, 0], "point_penalties": [0, 0]}
+    ]
+  ],
+  "mcr_singles_4210_v1": [
+    [
+      {"totals": [8, 2, -5, -5], "penalties": [1, 0, 0, 0]},
+      {"totals": [4, 4, 0, -8], "penalties": [0, 0, 0, 0]}
+    ],
+    [
+      {"totals": [6, -2, -1, -3], "penalties": [0, 0, 0, 0]},
+      {"totals": [-1, -1, -1, 3], "penalties": [0, 0, 0, 0]}
+    ]
+  ]
+}

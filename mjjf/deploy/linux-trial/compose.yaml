@@ -1,0 +1,41 @@
+name: mjjf-trial
+services:
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      TRIAL_DOMAIN: ${TRIAL_DOMAIN:?run start.py first}
+      TRIAL_INVITE: ${TRIAL_INVITE:?run start.py first}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - gateway-config:/config
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/linux-trial/Dockerfile
+    restart: unless-stopped
+    network_mode: service:gateway
+    environment:
+      - MJJF_BAIDU_API_KEY
+      - MJJF_BAIDU_SECRET_KEY
+      - MJJF_TENCENT_SECRET_ID
+      - MJJF_TENCENT_SECRET_KEY
+    depends_on:
+      gateway:
+        condition: service_started
+        restart: true
+    volumes:
+      - results:/scores
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+volumes:
+  results:
+  certificates:
+  gateway-config:

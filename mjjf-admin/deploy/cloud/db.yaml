@@ -1,0 +1,9 @@
+services:
+  admin:
+    environment:
+      MJJF_ADMIN_DATABASE_URL: ${MJJF_ADMIN_DATABASE_URL:-}
+      MJJF_ADMIN_DB: /app/data/events.sqlite3
+    volumes:
+      - sqlite-data:/app/data
+volumes:
+  sqlite-data:

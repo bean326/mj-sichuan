@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+data/
+*.pyc
+*.pem
+*.key
+deploy/linux-trial/.env
+mjjf-linux-trial.tar.gz

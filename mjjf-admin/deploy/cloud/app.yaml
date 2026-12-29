@@ -1,0 +1,38 @@
+services:
+  admin:
+    build: ../..
+    environment:
+      MJJF_ADMIN_SECRET: ${MJJF_ADMIN_SECRET:?set MJJF_ADMIN_SECRET}
+      MJJF_OCR_TOKEN: ${MJJF_OCR_TOKEN:?set MJJF_OCR_TOKEN}
+      MJJF_OCR_ORIGIN: http://127.0.0.1:8011
+      MJJF_PLAYER_WEB_ROOT: /player-web
+      MJJF_PUBLIC_ORIGIN: https://${MJJF_DOMAIN:?set MJJF_DOMAIN}
+    volumes:
+      - ../../../mjjf/static:/player-web:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8010/health/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+    networks: [front]
+    restart: unless-stopped
+
+  ocr:
+    build: ../../../mjjf
+    network_mode: service:admin
+    environment:
+      MJJF_OCR_TOKEN: ${MJJF_OCR_TOKEN:?set MJJF_OCR_TOKEN}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8011/health/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 6
+    depends_on:
+      admin:
+        condition: service_started
+        restart: true
+    restart: unless-stopped
+networks:
+  front:

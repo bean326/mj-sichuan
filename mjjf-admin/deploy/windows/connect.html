@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三少麻将计分系统 · 手机试连</title>
+  <link rel="stylesheet" href="/connect.css">
+  <script src="/connect.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="brand">三少麻将计分系统</p>
+    <h1>手机试连</h1>
+    <p>此设备已连通现场 HTTPS。请确认浏览器没有证书警告。</p>
+    <p>可检查相机预览。不会拍照、上传、保存影像或提交成绩。</p>
+    <button type="button" id="start-camera" disabled>检查相机</button>
+    <button type="button" id="stop-camera" hidden>关闭相机</button>
+    <p role="status" id="camera-status"></p>
+    <video id="preview" aria-label="本机相机预览" playsinline muted autoplay hidden></video>
+    <p>试连后，请扫描管理员发放的比赛二维码；相机不可用时可选图或手填。</p>
+    <noscript>请启用浏览器的 JavaScript 后再检查相机。</noscript>
+  </main>
+</body>
+</html>

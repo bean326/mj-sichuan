@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!ocr_service.py
+!digit_scan.py
+!scanner.py
+!scores.py
+!models/
+models/**
+!models/score_digits.onnx

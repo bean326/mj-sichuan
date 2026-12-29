@@ -1,0 +1,5 @@
+include:
+  - path:
+      - app.yaml
+      - db${MJJF_MYSQL_PASSWORD:+.mysql}.yaml
+      - web${MJJF_PROXY_PORT:+.proxy}.yaml

@@ -1,0 +1,7 @@
+{$MJJF_DOMAIN} {
+    header Strict-Transport-Security "max-age=31536000"
+    encode gzip zstd
+    @private path /health /health/* /internal /internal/*
+    respond @private 404
+    reverse_proxy admin:8010
+}
